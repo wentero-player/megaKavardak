@@ -1,0 +1,307 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSINT PRO ULTIMATE</title>
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:12px;
+    overflow:hidden;
+}
+
+.window{
+    width:95%;
+    max-width:680px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    padding:14px;
+    color:white;
+    position:relative;
+    z-index:2;
+    transition: transform 0.1s linear;
+}
+
+.topbar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-around;
+    gap:12px;
+    margin-bottom:12px;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+input{
+    flex:1;
+    padding:8px;
+    border:none;
+    border-radius:6px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+button{
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+}
+
+.progress{
+    height:12px;
+    overflow:hidden;
+    display:none;
+    margin-bottom:10px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    border-radius:12px;
+    background:linear-gradient(90deg,#888,#fff);
+}
+
+.log{
+    background:rgba(0,0,0,0.8);
+    color:#00ff9c;
+    font-family:monospace;
+    padding:12px;
+    border-radius:10px;
+    height:260px;
+    overflow:auto;
+    font-size:13px;
+}
+
+.back,.download{
+    display:none;
+    margin-top:8px;
+    width:100%;
+}
+
+.error{
+    color:#ff4d4d;
+    margin-bottom:8px;
+    display:none;
+}
+
+.fail{
+    color:#ff3b3b;
+    font-weight:bold;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:3;
+}
+
+.modalBox{
+    background:#111;
+    padding:20px;
+    border-radius:12px;
+    max-width:420px;
+    text-align:center;
+}
+
+.flyWhite, .flyRed{
+    position:fixed;
+    font-weight:bold;
+    font-size:clamp(18px,4vw,32px);
+    pointer-events:none;
+    z-index:9999;
+}
+
+/* глитч интерфейса */
+.glitch-heavy{position:relative;}
+.glitch-heavy::before,
+.glitch-heavy::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:inherit;
+    mix-blend-mode:screen;
+    pointer-events:none;
+}
+.glitch-heavy::before{animation:glitch1 0.12s infinite linear alternate;}
+.glitch-heavy::after{animation:glitch2 0.08s infinite linear alternate;}
+@keyframes glitch1{0%{transform:translate(2px,0);}50%{transform:translate(-2px,1px);}100%{transform:translate(1px,-1px);}}
+@keyframes glitch2{0%{transform:translate(-2px,0);}50%{transform:translate(2px,-1px);}100%{transform:translate(-1px,1px);}}
+
+.fly{
+    position:fixed;
+    bottom:10px;
+    left:0;
+    color:white;
+    font-weight:bold;
+    pointer-events:none;
+    animation:fly 12s linear infinite alternate;
+    z-index:1;
+}
+
+@keyframes fly{0%{transform:translate(0,0);}25%{transform:translate(70vw,-40vh);}50%{transform:translate(30vw,-70vh);}75%{transform:translate(90vw,-20vh);}100%{transform:translate(10vw,-60vh);}}
+
+@media (max-width:600px){
+    .row{flex-direction:column;}
+    button{width:100%;}
+    .log{height:220px;}
+}
+</style>
+</head>
+<body>
+
+<div class="window" id="window">
+<div class="topbar">
+    <button onclick="openInfo()">Ь</button>
+    <button onclick="activateChaos()">кавардак (НАЖМИ!)</button>
+    <button onclick="rotateWindow()">кавардак номер 2 (кликни)</button>
+    <button onclick="rickRoll()">ВКЛЮЧИ ВПН И КЛИКНИ!!!</button>
+    <button onclick="spawnAndrey()">Андрей</button>
+</div>
+
+<h1>Ь</h1>
+
+<div class="row">
+<input id="target" placeholder="Ь">
+<button onclick="startSearch()">Ь</button>
+<button onclick="startNuke()">Ь</button>
+</div>
+
+<div class="error" id="error">Ь</div>
+
+<div class="progress"><div class="bar"></div></div>
+<div class="log" id="log">Ь</div>
+
+<button class="download" id="downloadBtn" onclick="downloadReport()">Ь</button>
+<button class="back" id="backBtn" onclick="resetUI()">Ь</button>
+</div>
+
+<div class="modal" id="infoModal">
+<div class="modalBox">
+<h3>Ь</h3>
+<p>Ь</p>
+<p>Ь</p>
+<p><b>Ь</b></p>
+<button onclick="closeInfo()">Ь</button>
+</div>
+</div>
+
+<div class="fly">ЫЫЫЫЫЫЫЫФЫ ЫЫЭЦЫЫШОЦФФЙЙФ</div>
+
+<script>
+// JS функции остались прежние
+const log=document.getElementById("log");
+const progress=document.querySelector(".progress");
+const bar=document.querySelector(".bar");
+const backBtn=document.getElementById("backBtn");
+const downloadBtn=document.getElementById("downloadBtn");
+const win=document.getElementById("window");
+
+function write(t){ log.innerHTML+="<br>"+t; log.scrollTop=log.scrollHeight; }
+function r(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+
+function resetUI(){ log.innerHTML="Ь"; progress.style.display="none"; bar.style.width="0%"; backBtn.style.display="none"; downloadBtn.style.display="none"; }
+function fakeLoad(done){ progress.style.display="block"; let p=0; let loader=setInterval(()=>{p+=Math.random()*20; bar.style.width=p+"%"; if(p>=100){ clearInterval(loader); done(); }},60); }
+
+function startSearch(){ log.innerHTML="Ь"; fakeLoad(()=>finishSearch()); }
+function finishSearch(){ 
+    write("<br>Ь"); 
+    const names=["Ь","Ь","Ь","Ь","Ь"]; 
+    const surnames=["Ь","Ь","Ь","Ь"]; 
+    const cities=["Ь","Ь","Ь","Ь"]; 
+    write("Ь: "+pick(names)+" "+pick(surnames)); 
+    write("Ь: "+r(18,59)); 
+    write("Ь: "+pick(cities)); 
+    write("Ь: "+r(100,999)); 
+    write("Ь: "+r(1,12)); 
+    backBtn.style.display="block"; 
+    downloadBtn.style.display="block"; 
+}
+
+function startNuke(){ log.innerHTML="Ь"; fakeLoad(()=>runSessions()); }
+function runSessions(){ 
+    write("<br>Ь"); 
+    const total=4000; const duration=10000; const intervalTime=duration/total; 
+    let i=0; 
+    let interval=setInterval(()=>{ i++; write("Session "+i+" - PASS"); if(i>=total){ clearInterval(interval); write("<br>Ь"); backBtn.style.display="block"; downloadBtn.style.display="block"; }},intervalTime); 
+}
+
+function downloadReport(){ const content=log.innerText; const blob=new Blob([content],{type:"text/plain"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="report.txt"; a.click(); URL.revokeObjectURL(url); }
+
+function activateChaos(){ win.classList.add("glitch-heavy"); for(let i=0;i<5;i++){ spawnFastText(); } }
+function spawnFastText(){
+    const el=document.createElement("div");
+    el.className="flyRed";
+    el.innerText="ЫЫЫЫЫЫЫЫ";
+    el.style.top=r(0,window.innerHeight-50)+"px";
+    el.style.left=r(0,window.innerWidth-150)+"px";
+    document.body.appendChild(el);
+    let dx=(Math.random()<0.5?1:-1)*r(4,8);
+    let dy=(Math.random()<0.5?1:-1)*r(4,8);
+    function move(){ 
+        let top=parseInt(el.style.top), left=parseInt(el.style.left); 
+        top+=dy; left+=dx; 
+        if(top<0||top>window.innerHeight-50) dy*=-1; 
+        if(left<0||left>window.innerWidth-150) dx*=-1; 
+        el.style.top=top+"px"; el.style.left=left+"px"; 
+        requestAnimationFrame(move); 
+    } 
+    move();
+}
+
+let rotating=false, angle=0, rotateInterval;
+function rotateWindow(){ if(rotating){ clearInterval(rotateInterval); win.style.transform="rotate(0deg)"; rotating=false; return; } rotating=true; rotateInterval=setInterval(()=>{ angle+=15; win.style.transform="rotate("+angle+"deg)"; },30); }
+
+function rickRoll(){ window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ","_blank"); }
+
+function openInfo(){document.getElementById("infoModal").style.display="flex";}
+function closeInfo(){document.getElementById("infoModal").style.display="none";}
+
+function spawnAndrey(){
+    for(let i=0;i<10;i++){
+        const el=document.createElement("div");
+        el.className="flyWhite";
+        el.innerText="Андрей";
+        el.style.top=r(0,window.innerHeight-50)+"px";
+        el.style.left=r(0,window.innerWidth-150)+"px";
+        document.body.appendChild(el);
+        let dx=(Math.random()<0.5?1:-1)*r(10,20);
+        let dy=(Math.random()<0.5?1:-1)*r(10,20);
+        function move(){
+            let top=parseInt(el.style.top), left=parseInt(el.style.left);
+            top+=dy; left+=dx;
+            if(top<0||top>window.innerHeight-50) dy*=-1;
+            if(left<0||left>window.innerWidth-150) dx*=-1;
+            el.style.top=top+"px";
+            el.style.left=left+"px";
+            requestAnimationFrame(move);
+        }
+        move();
+    }
+}
+</script>
+</body>
+</html>
